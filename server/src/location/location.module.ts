@@ -6,5 +6,6 @@ import { LocationService } from './location.service';
   imports: [],
   controllers: [LocationController],
   providers: [LocationService],
+  exports: [LocationService],
 })
 export class LocationModule {}

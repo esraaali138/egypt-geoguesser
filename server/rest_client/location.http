@@ -1,2 +1,14 @@
  
  GET http://localhost:3000/api/locations
+
+###
+
+ POST http://localhost:3000/api/guesses
+Content-Type: application/json
+
+{
+    "locationId": 4,
+
+  "lat": 24,
+      "lng": 32
+}
