@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Location } from './location.type';
 
 const TEMP_IMAGE = 'https://www.worldhistory.org/uploads/images/14216.jpg';
@@ -64,5 +64,13 @@ export class LocationService {
       id: location.id,
       imageUrl: location.imageUrl,
     };
+  }
+
+  findById(id: number) {
+    const location = this.locations.find((l) => l.id == id);
+    if (!location) {
+      throw new NotFoundException('Location not found');
+    }
+    return location;
   }
 }
